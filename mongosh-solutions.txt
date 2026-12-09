@@ -1,0 +1,84 @@
+use("miniBookStore")
+switched to db miniBookStore
+1. db["books"].insertOne({"title":"this is book from mongoDbShell"})
+2. db.authors.insertOne({"name":"hema","nationality":"england"})
+3. db.createCollection("logs",{capped:true, max:500, size:1000000})
+4. db.books.createIndex({"title":1})
+5. db.books.insertOne({
+    "title":"new book",
+    "author":"mohamed",
+    "year":2010,
+    "genre":["fantasy","science"]
+})
+6. db.books.insertMany([
+    {
+    "title":"book 4",
+    "author":"ahmed",
+    "year":2015,
+    "genre":["fantasy","mmodern"]
+},
+  {
+    "title":"book 5",
+    "author":"ali",
+    "year":2026,
+    "genre":["fiction","science"]
+},
+  {
+    "title":"book 6",
+    "author":"hema",
+    "year":2000,
+    "genre":["fantasy","science"]
+}
+])
+
+7. db.logs.insertOne({
+    "book_id":"6b00f2d5c8570570f51255fb",
+    "action":"returned"
+})
+
+8. db.books.findOneAndUpdate({title:{$eq:"future"}},{$set:{year:2020}})
+9. db.books.findOne({title:{$eq:"future"}})
+10. db.books.find({year:{$gte:2000, $lte:2010}}).toArray()
+11. db.books.find({genre:"science fiction"})
+12. db.books.find().skip(2).limit(3).sort({year:-1})
+13. db.books.find().sort({year:1})
+14. db.books.find({genre:{$nin:["science", "horror"]}})
+15. db.books.deleteMany({year:{$lte:1999}})
+16. db.books.aggregate([
+  { $match: {year:{$gte:2000}}},
+  {$sort:{year:-1}}
+])
+17. db.books.aggregate([
+  { $match: {year:{$gte:2000}}},
+  {$sort:{year:-1}}, 
+  {$project: { _id: 0, title: 1, author: 1, year: 1 } }
+])
+18. db.books.aggregate([
+  { $match: {year:{$gte:2000}}},
+  {$sort:{year:-1}}, 
+  {$unwind:"$genre"}
+])
+19. db.logs.aggregate([
+ {
+        $addFields: {
+          bookIdStr: { $toObjectId: "$book_id" },
+        },
+      },
+      {
+        $lookup: {
+          from: "books",
+          localField: "bookIdStr",
+          foreignField: "_id",
+          as: "book_details",
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          action: 1,
+          "book_details.title": 1,
+          "book_details.author": 1,
+          "book_details.year": 1,
+        },
+      },
+])

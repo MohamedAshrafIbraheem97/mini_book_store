@@ -1,0 +1,20 @@
+{
+  "name": "minibookstore",
+  "version": "1.0.0",
+  "main": "app.controller.js",
+  "scripts": {
+    "dev": "nodemon --env-file=.env ."
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
